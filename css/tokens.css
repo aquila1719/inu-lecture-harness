@@ -1,0 +1,84 @@
+/* ============================================================
+ * tokens.css — DESIGN.md v2.0 디자인 토큰을 CSS 커스텀 프로퍼티로 변환
+ * ------------------------------------------------------------
+ * 단일 출처(Single Source of Truth)는 프로젝트 루트의 DESIGN.md 입니다.
+ * 딥스페이스 다크-우선 시스템. 색은 다크(:root) + 라이트
+ * (:root[data-theme='light']) 쌍으로 같은 변수명에 정의합니다.
+ * 새 hex/px 를 인라인으로 도입하지 말고 반드시 아래 변수를 참조하세요.
+ *   색: var(--color-signal) · 간격: var(--space-4) · 라운드: var(--radius-lg)
+ * ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Colors : Dark (기본) — "deep space ink" --- */
+  --color-bg: #0b0e14;                    /* 페이지 캔버스 */
+  --color-surface: #141923;               /* 카드/헤더/칩/버튼 */
+  --color-surface-2: #1b2230;             /* 코드/th/pre/툴팁 */
+  --color-text: #e6e9ef;                  /* 본문/헤딩 */
+  --color-muted: #8a93a3;                 /* 보조 텍스트/메타/캡션 */
+  --color-faint: #5a6373;                 /* 3차 — 카운트/리스트 마커 */
+  --color-hairline: #232a38;              /* 1px 경계 (깊이 문법) */
+  --color-signal: #5eead4;                /* 단일 액센트 — 루미너스 아쿠아 */
+  --color-signal-dim: rgba(94, 234, 212, 0.25); /* 밑줄/엣지/셀렉션/글로우 */
+
+  /* --- Typography : Font roles (역할별 3개 폰트) ---
+   * display: Space Grotesk — 라틴 워드마크/eyebrow (라틴 전용)
+   * body   : Pretendard — 한글 + 본문 + 모든 헤딩 (한글은 반드시 이 스택)
+   * mono   : JetBrains Mono — 메타/태그/칩/nav/코드 (라틴 전용)
+   * Pretendard 를 system-ui 앞에 두어 한글이 OS 기본폰트로 새지 않게 함. */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* --- Typography : Scale (모듈러 ~1.2, rem) --- */
+  --text-xs: 0.78rem;    /* eyebrow/메타/태그/칩/푸터/kbd */
+  --text-sm: 0.875rem;   /* 캡션/카드 desc/nav/TOC/테이블 */
+  --text-base: 1rem;     /* 본문/카드 타이틀 */
+  --text-lg: 1.15rem;    /* h4/워드마크/hero lede/검색 입력 */
+  --text-xl: 1.4rem;     /* h3/밴드 이름 */
+  --text-2xl: 1.75rem;   /* h2/hero stat 값 */
+  --text-3xl: 2.2rem;    /* h1 / 히어로 타이틀 */
+  --leading-body: 1.7;   /* 한글 가독성 */
+  --leading-tight: 1.25; /* 헤딩 */
+
+  /* --- Spacing (base 4px) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* --- Radius --- */
+  --radius-sm: 4px;  /* 인라인 코드/칩/kbd/포커스 링 */
+  --radius-md: 8px;  /* 버튼/nav/필터 칩/입력/pre/시트 */
+  --radius-lg: 14px; /* 카드/prev-next/검색 패널 */
+
+  /* --- Motion --- */
+  --dur: 0.18s;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Layout constants --- */
+  --measure: 72ch;        /* 읽기 컬럼 폭 */
+  --header-h: 3.6rem;     /* 스티키 헤더 높이 */
+  --content-max: 76rem;   /* 홈/필터/푸터 내부 폭 */
+  --hairline-w: 1px;
+}
+
+/* --- Colors : Light (opt-in 오버라이드) --- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f3f7;
+  --color-text: #161a22;
+  --color-muted: #5c6473;
+  --color-faint: #9aa2b0;
+  --color-hairline: #e3e7ee;
+  --color-signal: #0fb89b;
+  --color-signal-dim: rgba(15, 184, 155, 0.18);
+}

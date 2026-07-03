@@ -1,0 +1,450 @@
+/* ============================================================
+ * components.css — DESIGN.md v2.0 `components:` 스펙 구현
+ * ------------------------------------------------------------
+ * 규칙(DESIGN.md Do's & Don'ts):
+ *  - 인터랙션 액센트는 아쿠아 시그널(--color-signal) 단 하나.
+ *  - 깊이는 1px 헤어라인 + surface step + 프로스트. 카드/입력/바에 그림자 금지.
+ *  - 그림자는 진짜 떠 있는 오버레이(모바일 메뉴 시트)에만.
+ *  - active(누름)는 transform: scale(0.95) 공통. hover 는 색/보더/transform 만.
+ * ============================================================ */
+
+/* ============================================================
+ * 1. Top navigation — 프로스트 스티키 헤더
+ * ============================================================ */
+
+.global-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--header-h);
+  padding-inline: var(--space-4);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border-bottom: var(--hairline-w) solid var(--color-hairline);
+}
+
+/* 워드마크 : inu·starter ( · = signal ) */
+.global-nav__brand {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin-right: auto; /* 나머지 항목을 우측으로 밀어냄 */
+}
+.global-nav__brand .dot {
+  color: var(--color-signal);
+}
+
+.global-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.global-nav__link {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--hairline-w) solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.global-nav__link:hover {
+  color: var(--color-text);
+  border-color: var(--color-hairline);
+}
+.global-nav__link[aria-current="page"] {
+  color: var(--color-signal);
+  border-color: var(--color-hairline);
+}
+
+/* 테마 토글 버튼 (다크 ↔ 라이트) */
+.global-nav__theme {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  min-width: 3.6rem;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    transform 0.1s ease;
+}
+.global-nav__theme:hover {
+  color: var(--color-text);
+  border-color: var(--color-signal);
+}
+.global-nav__theme:active {
+  transform: scale(0.95);
+}
+
+/* 모바일 햄버거 토글 — 데스크탑에서는 숨김 */
+.global-nav__toggle {
+  display: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: transparent;
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+/* sub-nav : 헤더 아래 프로스트 스트립 (컴포넌트 쇼케이스 등) */
+.sub-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+  padding: var(--space-3) var(--space-4);
+  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  border-bottom: var(--hairline-w) solid var(--color-hairline);
+}
+.sub-nav__title {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sub-nav__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ============================================================
+ * 2. Buttons
+ * ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    transform 0.1s ease;
+}
+.btn:hover {
+  border-color: var(--color-signal);
+}
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* 단 하나의 강조 CTA — 아쿠아 시그널 채움 */
+.btn--primary {
+  background-color: var(--color-signal);
+  color: var(--color-bg);
+  border-color: var(--color-signal);
+  font-weight: 600;
+}
+.btn--primary:hover {
+  border-color: var(--color-signal);
+  filter: brightness(1.06);
+}
+
+/* ghost — 투명 배경, 헤어라인, 시그널 텍스트 */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-signal);
+}
+
+/* 더 큰 CTA */
+.btn--lg {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+}
+
+/* text-link : 인라인 링크 */
+.text-link {
+  color: var(--color-signal);
+  font-size: inherit;
+  border-bottom: var(--hairline-w) solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+.text-link:hover {
+  border-bottom-color: var(--color-signal-dim);
+}
+
+/* ============================================================
+ * 3. Hero (정적 — 별자리 캔버스 없음)
+ * ============================================================ */
+
+.hero {
+  padding: clamp(var(--space-12), 12vh, 8rem) var(--space-4);
+  border-bottom: var(--hairline-w) solid var(--color-hairline);
+}
+.hero__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.hero-accent {
+  color: var(--color-signal);
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ============================================================
+ * 4. Filter chips
+ * ============================================================ */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease), transform 0.1s ease;
+}
+.chip:hover {
+  border-color: var(--color-signal);
+  color: var(--color-text);
+}
+.chip:active {
+  transform: scale(0.95);
+}
+.chip.is-active {
+  background-color: var(--color-signal);
+  border-color: var(--color-signal);
+  color: var(--color-bg);
+}
+
+/* ============================================================
+ * 5. Cards & grids
+ * ============================================================ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.card:hover {
+  border-color: var(--color-signal);
+  transform: translateY(-2px);
+}
+.card__tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.card__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.card__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-faint);
+}
+
+/* ============================================================
+ * 6. Inputs
+ * ============================================================ */
+
+.search-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--hairline-w) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur) var(--ease);
+}
+.search-input::placeholder {
+  color: var(--color-faint);
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-signal);
+}
+
+/* ============================================================
+ * 7. Footer
+ * ============================================================ */
+
+.footer {
+  padding: var(--space-12) var(--space-4);
+  border-top: var(--hairline-w) solid var(--color-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+.footer__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+}
+.footer__heading {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+.footer__links a {
+  display: block;
+  color: var(--color-muted);
+  line-height: 2.2;
+  border-bottom: var(--hairline-w) solid transparent;
+  transition: color var(--dur) var(--ease);
+}
+.footer__links a:hover {
+  color: var(--color-signal);
+}
+.footer__legal {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--hairline-w) solid var(--color-hairline);
+  color: var(--color-faint);
+}
+
+/* ============================================================
+ * 8. Showcase helpers (components.html)
+ * ============================================================ */
+
+.showcase-section {
+  padding-block: var(--space-8);
+  border-bottom: var(--hairline-w) solid var(--color-hairline);
+}
+.showcase-section:last-child {
+  border-bottom: 0;
+}
+.showcase-section__eyebrow {
+  margin-bottom: var(--space-4);
+}
+.showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ============================================================
+ * 9. Responsive (DESIGN.md breakpoints)
+ * ============================================================ */
+
+/* ≥640px : 카드 그리드 2열 */
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ≥1024px : 카드 그리드 3열 */
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ≤560px : nav 햄버거 collapse, 칩 가로 스크롤 */
+@media (max-width: 560px) {
+  .global-nav__links {
+    display: none;
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    margin-left: 0;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface);
+    border-bottom: var(--hairline-w) solid var(--color-hairline);
+    /* 오버레이 시트 — 유일하게 그림자를 쓰는 곳 */
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  }
+  .global-nav__links.is-open {
+    display: flex;
+  }
+  .global-nav__toggle {
+    display: block;
+    margin-left: auto;
+  }
+  .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .footer__columns {
+    grid-template-columns: 1fr;
+  }
+}
